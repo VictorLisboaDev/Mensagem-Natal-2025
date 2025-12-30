@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Cartão de Natal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Neve caindo -->
+        <div class="snowflakes" aria-hidden="true">
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❄</div>
+        </div>
+
+        <!-- Cartão principal -->
+        <div class="christmas-card">
+            <div class="card-header">
+                <h1 class="title">🎄 Feliz Natal! 🎅</h1>
+                <div class="decoration">
+                    <div class="holly"></div>
+                    <div class="bell"><i class="fas fa-bell"></i></div>
+                    <div class="holly"></div>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="message-box">
+                    <p id="message">Que esta época mágica traga muita alegria, paz e amor para você e sua família! 🎁</p>
+                    <div class="signature">Com carinho, <span id="sender">[Seu Nome]</span></div>
+                </div>
+
+                <div class="interactive-section">
+                    <div class="gift-box" id="gift-box">
+                        <div class="gift-lid"></div>
+                        <div class="gift-body">
+                            <div class="ribbon"></div>
+                            <div class="ribbon vertical"></div>
+                        </div>
+                        <p class="gift-text">Clique para abrir!</p>
+                    </div>
+
+                    <div class="controls">
+                        <div class="control-group">
+                            <label for="name-input"><i class="fas fa-user"></i> Seu Nome:</label>
+                            <input type="text" id="name-input" placeholder="Digite seu nome">
+                        </div>
+                        <div class="control-group">
+                            <label for="message-select"><i class="fas fa-comment"></i> Mensagem:</label>
+                            <select id="message-select">
+                                <option value="1">Mensagem padrão</option>
+                                <option value="2">Que sua casa seja cheia de alegria!</option>
+                                <option value="3">Desejo paz e felicidade!</option>
+                                <option value="4">Que o espírito natalino permaneça!</option>
+                                <option value="custom">Personalizada</option>
+                            </select>
+                        </div>
+                        <div class="control-group" id="custom-message-group" style="display: none;">
+                            <label for="custom-message"><i class="fas fa-edit"></i> Sua mensagem:</label>
+                            <textarea id="custom-message" placeholder="Escreva sua mensagem personalizada..."></textarea>
+                        </div>
+                        <button id="update-btn"><i class="fas fa-sync-alt"></i> Atualizar Cartão</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <div class="lights">
+                    <div class="light red"></div>
+                    <div class="light green"></div>
+                    <div class="light blue"></div>
+                    <div class="light yellow"></div>
+                    <div class="light purple"></div>
+                </div>
+                <div class="music-control">
+                    <button id="music-btn"><i class="fas fa-music"></i> <span>🎵 Música Natalina</span></button>
+                    <audio id="christmas-audio" loop>
+                        <source src="https://assets.mixkit.co/music/preview/mixkit-jingle-bells-311.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+        </div>
+
+        <!-- Efeitos extras -->
+        <div class="fireplace">
+            <div class="flame"></div>
+            <div class="flame"></div>
+            <div class="flame"></div>
+        </div>
+
+        <div class="reindeer">
+            <div class="rudolph">🦌</div>
+            <div class="nose"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>🎅 Cartão de Natal Interativo • Feito com ❤️ por <span id="author">Victor Lisboa</span> • 2025</p>
+        <button id="theme-toggle"><i class="fas fa-palette"></i> Alternar Tema</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

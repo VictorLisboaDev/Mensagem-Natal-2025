@@ -1,0 +1,502 @@
+/* style.css */
+:root {
+    --christmas-red: #c41e3a;
+    --christmas-green: #0a5c36;
+    --christmas-gold: #d4af37;
+    --christmas-white: #f8f9fa;
+    --snow-blue: #e6f7ff;
+    --dark-green: #0a3d2c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, var(--dark-green) 0%, #0a5c36 100%);
+    color: var(--christmas-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* Neve caindo */
+.snowflakes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; }
+.snowflake:nth-child(2) { left: 20%; animation-duration: 10s; animation-delay: 1s; }
+.snowflake:nth-child(3) { left: 30%; animation-duration: 7s; animation-delay: 2s; }
+.snowflake:nth-child(4) { left: 40%; animation-duration: 9s; animation-delay: 3s; }
+.snowflake:nth-child(5) { left: 50%; animation-duration: 6s; animation-delay: 4s; }
+.snowflake:nth-child(6) { left: 60%; animation-duration: 8s; animation-delay: 5s; }
+.snowflake:nth-child(7) { left: 70%; animation-duration: 10s; animation-delay: 6s; }
+.snowflake:nth-child(8) { left: 80%; animation-duration: 7s; animation-delay: 7s; }
+.snowflake:nth-child(9) { left: 90%; animation-duration: 9s; animation-delay: 8s; }
+.snowflake:nth-child(10) { left: 95%; animation-duration: 6s; animation-delay: 9s; }
+
+@keyframes fall {
+    0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Cartão principal */
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+}
+
+.christmas-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 250, 240, 0.95) 100%);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 0 0 8px var(--christmas-red),
+                inset 0 0 0 12px var(--christmas-white),
+                inset 0 0 0 20px var(--christmas-green);
+    position: relative;
+    margin: 30px auto;
+    border: 3px solid var(--christmas-gold);
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.title {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 3.5rem;
+    color: var(--christmas-red);
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 0 var(--christmas-green);
+    letter-spacing: 2px;
+}
+
+.decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin: 20px 0;
+}
+
+.holly {
+    width: 60px;
+    height: 60px;
+    background: var(--christmas-green);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    position: relative;
+}
+
+.holly::before {
+    content: '•';
+    position: absolute;
+    color: var(--christmas-red);
+    font-size: 30px;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.bell {
+    font-size: 2.5rem;
+    color: var(--christmas-gold);
+    animation: ring 2s infinite;
+}
+
+@keyframes ring {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-15deg); }
+    75% { transform: rotate(15deg); }
+}
+
+/* Conteúdo do cartão */
+.card-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+@media (max-width: 768px) {
+    .card-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+.message-box {
+    background: linear-gradient(135deg, var(--christmas-red) 0%, #a51c2f 100%);
+    padding: 30px;
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border: 3px solid var(--christmas-gold);
+}
+
+#message {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--christmas-gold);
+    border-top: 2px dashed var(--christmas-gold);
+    padding-top: 15px;
+}
+
+#sender {
+    font-weight: bold;
+    color: white;
+}
+
+/* Caixa de presente interativa */
+.interactive-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.gift-box {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    cursor: pointer;
+    transition: transform 0.5s;
+}
+
+.gift-box:hover {
+    transform: scale(1.05);
+}
+
+.gift-lid {
+    width: 210px;
+    height: 50px;
+    background: var(--christmas-red);
+    position: absolute;
+    top: -20px;
+    left: -5px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.8s;
+    transform-origin: bottom;
+}
+
+.gift-body {
+    width: 200px;
+    height: 150px;
+    background: var(--christmas-green);
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.ribbon {
+    width: 40px;
+    height: 100%;
+    background: var(--christmas-gold);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.ribbon.vertical {
+    width: 100%;
+    height: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.gift-text {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--christmas-gold);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Controles */
+.controls {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 15px;
+    width: 100%;
+    border: 2px solid var(--christmas-red);
+}
+
+.control-group {
+    margin-bottom: 20px;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--christmas-green);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-group input,
+.control-group select,
+.control-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--christmas-green);
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.control-group input:focus,
+.control-group select:focus,
+.control-group textarea:focus {
+    outline: none;
+    border-color: var(--christmas-red);
+    box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.2);
+}
+
+.control-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#update-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--christmas-red) 0%, #a51c2f 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+#update-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(196, 30, 58, 0.3);
+}
+
+/* Rodapé do cartão */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 3px dashed var(--christmas-red);
+}
+
+.lights {
+    display: flex;
+    gap: 15px;
+}
+
+.light {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    animation: twinkle 1.5s infinite;
+}
+
+.light.red { background: var(--christmas-red); animation-delay: 0s; }
+.light.green { background: var(--christmas-green); animation-delay: 0.3s; }
+.light.blue { background: #3498db; animation-delay: 0.6s; }
+.light.yellow { background: var(--christmas-gold); animation-delay: 0.9s; }
+.light.purple { background: #9b59b6; animation-delay: 1.2s; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.music-control button {
+    padding: 12px 25px;
+    background: var(--christmas-gold);
+    color: var(--christmas-green);
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.music-control button:hover {
+    background: #e6c158;
+    transform: scale(1.05);
+}
+
+/* Efeitos extras */
+.fireplace {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    width: 100px;
+    height: 80px;
+}
+
+.flame {
+    width: 30px;
+    height: 60px;
+    background: linear-gradient(to top, #ff6b00, #ffd700, #ff4500);
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    animation: flicker 0.8s infinite;
+}
+
+.flame:nth-child(1) { left: 10px; animation-delay: 0s; }
+.flame:nth-child(2) { left: 35px; animation-delay: 0.2s; }
+.flame:nth-child(3) { left: 60px; animation-delay: 0.4s; }
+
+@keyframes flicker {
+    0%, 100% { transform: scaleY(1); opacity: 0.9; }
+    50% { transform: scaleY(1.2); opacity: 1; }
+}
+
+.reindeer {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 4rem;
+    animation: bounce 2s infinite;
+}
+
+.rudolph {
+    position: relative;
+}
+
+.nose {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+    animation: glow 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px red; }
+    50% { box-shadow: 0 0 25px red; }
+}
+
+/* Footer global */
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    padding: 20px;
+    color: var(--christmas-white);
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#theme-toggle {
+    padding: 10px 20px;
+    background: var(--christmas-red);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+#theme-toggle:hover {
+    background: #a51c2f;
+    transform: scale(1.05);
+}
+
+/* Tema alternativo */
+body.alternative-theme {
+    background: linear-gradient(135deg, #1a237e 0%, #311b92 100%);
+}
+
+body.alternative-theme .christmas-card {
+    background: linear-gradient(145deg, #bbdefb 0%, #e3f2fd 100%);
+    border-color: #ff9800;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 0 0 8px #2196f3,
+                inset 0 0 0 12px white,
+                inset 0 0 0 20px #ff9800;
+}
+
+body.alternative-theme .title {
+    color: #2196f3;
+    text-shadow: 3px 3px 0 #ff9800;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .christmas-card {
+        padding: 20px;
+    }
+    
+    .fireplace,
+    .reindeer {
+        display: none;
+    }
+    
+    .footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
